@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Engin • Açık Deniz</title>
+<meta name="description" content="Gündüz, gün batımı ve ay ışığında 360 derece hareketli deniz manzarası.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main aria-label="360 derece deniz manzarası">
+<div id="scene" tabindex="0" aria-label="Etrafa bakmak için sürükle veya yön tuşlarını kullan. Başlangıca dönmek için çift tıkla.">
+<canvas id="sky"></canvas><canvas id="sea"></canvas></div>
+<div class="brand"><svg width="43" height="33" viewBox="0 0 44 34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+<path d="M2 18 Q7 18 12 14.5 T23 14.5 T34 15 L41 12 M2 25 Q7 25 12 21.5 T23 21.5 T34 22 L41 19 M10 10 Q17 -1 28 10"/></svg>ENGİN</div>
+<div class="tools">
+<button id="sound" aria-label="Dalga sesini aç" title="Dalga sesini aç" aria-pressed="false">
+<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+</button>
+<button id="clean" aria-label="Kontrolleri gizle" title="Kontrolleri gizle (H)">
+<svg viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+</button>
+<button id="full" aria-label="Tam ekran" title="Tam ekran (F)" aria-pressed="false">
+<svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><path class="on" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+</button>
+</div>
+<div class="dock">
+<div id="hint"><svg viewBox="0 0 24 24"><path d="M9 5H5L2 8m0 0 3 3M2 8h7m6 0h7l-3-3m3 3-3 3M9 14V6a1.5 1.5 0 0 1 3 0v5l5.5 1.5q2 .5 1.5 3L18 21h-8l-5-6q-1-3 2-2l2 1Z"/></svg><span>Etrafa bakmak için sürükle</span></div>
+<div class="modes" role="group" aria-label="Günün zamanı">
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>Gündüz</button>
+<button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M6 15a6 6 0 1 1 12 0M2 16h20M5 20h14M12 3v2m-8 1 1.5 1.5M20 6l-1.5 1.5M1 11l2 .5m20-.5-2 .5"/></svg>Gün batımı</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><path d="M17.5 3v5M15 5.5h5"/></svg>Gece</button>
+</div></div>
+<div id="notice" role="status"></div>
+</main>
+<script src="./spectrum.js"></script>
+<script src="./ocean.js"></script>
+<script src="./view.js"></script>
+</body>
+</html>

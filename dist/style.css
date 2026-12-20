@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+body{background:#142534;color:white;font:16px system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;margin:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+main,#scene,canvas{position:absolute;inset:0;width:100%;height:100%}
+main{overflow:hidden;background:linear-gradient(#6989a4,#ffc58b 45%,#34516a 46%,#132e42)}
+#scene{cursor:grab;outline:none;touch-action:none}
+#scene:active{cursor:grabbing}
+#scene:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 44%,#01152829 100%),linear-gradient(#0a254326,transparent 17%, transparent 75%,#01102136)}
+.brand,.tools,.dock,#hint,button,.modes{display:flex;align-items:center;justify-content:center}
+.brand,.tools,.dock,#notice{position:absolute;transition:opacity .35s,visibility .35s}
+.brand,.tools{top:calc(28px + env(safe-area-inset-top));height:46px}
+.brand{left:34px;font-weight:600;font-size:19px;letter-spacing:5px;gap:12px;filter:drop-shadow(0 1px 6px #18304450);pointer-events:none}
+.tools{right:32px;gap:10px}
+button{cursor:pointer;color:inherit;font:inherit;background:transparent;border:0;border-radius:60px;padding:0;transition:background .22s,color .22s,transform .22s}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button:active{transform:scale(.95)}
+button svg,#hint svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.on,[aria-pressed=true] .off{display:none}
+[aria-pressed=true] .on{display:block}
+.tools button,.modes{background:#0a213a57;border:1px solid #ffffff4d;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 4px 15px #0000000d}
+.tools button{width:45px;height:45px}
+.tools button:hover{background:#11274088}
+.dock{left:50%;bottom:calc(36px + env(safe-area-inset-bottom));transform:translateX(-50%);flex-direction:column;gap:19px;white-space:nowrap;pointer-events:none}
+.modes{background:rgba(7,23,39,.68);border-color:#ffffff47;border-radius:50px;padding:6px;gap:2px;box-shadow:0 6px 30px #00132736;pointer-events:auto}
+.modes button{font-size:15px;font-weight:500;height:45px;gap:9px;padding:0 22px}
+.modes button[aria-pressed=true]{background:#fffaf0;color:#182635;box-shadow:0 2px 6px #07152630}
+.modes button[aria-pressed=false]:hover{background:#ffffff1f}
+#hint,#notice{font-size:14px;font-weight:500;gap:8px;text-shadow:0 1px 5px #0009;filter:drop-shadow(0 1px 3px #0006);transition:opacity .5s}
+#notice{left:50%;transform:translateX(-50%);bottom:9%;white-space:nowrap;pointer-events:none}
+.hidden .brand,.hidden .tools,.hidden .dock{opacity:0;visibility:hidden}
+@media(max-width:600px),(max-height:500px){
+.brand{font-size:15px;letter-spacing:3px;gap:8px;left:19px}
+.brand svg{width:34px}
+.brand,.tools{top:calc(15px + env(safe-area-inset-top));height:42px}
+.tools{right:16px;gap:7px}.tools button{width:39px;height:39px}
+.dock{bottom:calc(23px + env(safe-area-inset-bottom));gap:15px}
+.modes{padding:5px;gap:0}.modes button{font-size:14px;height:42px;padding:0 clamp(9px,3.65vw,18px);gap:6px}
+button svg{width:19px;height:19px}#hint{font-size:13px}
+}
+@media(max-height:450px){.dock{bottom:10px}#hint{display:none}}
+@media(max-width:354px){.modes button{font-size:13px;padding:0 8px}}
