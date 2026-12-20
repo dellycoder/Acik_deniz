@@ -1,0 +1,49 @@
+# Proje kaynakları ve önceden üretilen panoramalar dist/ altında tutulur.
+# dist/ ve tools/ sürüm kontrolünde kalmalıdır.
+
+# Yerel ayarlar ve gizli bilgiler
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# İşletim sistemi ve editörler
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Yerel geliştirme araçları ve önbellekler
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+*.log
+*.tmp
+*.bak
+
+# C++ derleme çıktıları ve ham panorama verileri
+/build/
+/tmp/
+/sky
+/tools/sky
+*.exe
+*.o
+*.obj
+*.rgb
+
+# Yerel paketler
+/*.zip
+/*.tar
+/*.tar.gz
+
+# Local hosting configuration
+/.openai/
